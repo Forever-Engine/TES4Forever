@@ -53,7 +53,8 @@ pub const BUILD_ORIGIN: &str = nvf_build::ORIGIN;
 /// Whether a build of this origin (as the service cleaned it) is from somewhere other than the
 /// main repository. A build from before the field (`unknown`) says nothing, so it is not.
 pub fn unofficial(origin: &str) -> bool {
-    origin != nvf_signal::wire::OFFICIAL_ORIGIN && origin != nvf_signal::wire::UNKNOWN_ORIGIN
+    use nvf_signal::wire::{MOVED_ORIGIN, OFFICIAL_ORIGIN, UNKNOWN_ORIGIN};
+    ![OFFICIAL_ORIGIN, MOVED_ORIGIN, UNKNOWN_ORIGIN].contains(&origin)
 }
 
 #[cfg(test)]
@@ -61,6 +62,7 @@ mod origin_tests {
     #[test]
     fn origins_from_elsewhere_are_unofficial() {
         assert!(!super::unofficial("lootjunkieazza/tes4forever"));
+        assert!(!super::unofficial("forever-engine/tes4forever"), "after the move (NVForever #9647)");
         assert!(super::unofficial("lootjunkieazza/nvforever"), "NVForever is another project (TES4Forever #3)");
         assert!(!super::unofficial("unknown"));
         assert!(super::unofficial("source"));
@@ -68,5 +70,6 @@ mod origin_tests {
         assert_eq!(nvf_signal::wire::clean_origin(Some("LootJunkieAzza/TES4Forever")), nvf_signal::wire::OFFICIAL_ORIGIN);
         // The build tag's idea of the project's repository is the service's (#5092).
         assert_eq!(nvf_build::MAIN_ORIGIN, nvf_signal::wire::OFFICIAL_ORIGIN);
+        assert_eq!(nvf_build::MOVED_ORIGIN, nvf_signal::wire::MOVED_ORIGIN);
     }
 }

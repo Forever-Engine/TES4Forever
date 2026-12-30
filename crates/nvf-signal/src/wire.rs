@@ -132,6 +132,9 @@ pub fn from_wire(cands: &[WireCandidate]) -> Vec<Candidate> {
 /// The origin the main repository's release builds report (lowercased, as the service keeps it).
 pub const OFFICIAL_ORIGIN: &str = "lootjunkieazza/tes4forever";
 
+/// What they report since the repository moved to its organisation (NVForever #9647).
+pub const MOVED_ORIGIN: &str = "forever-engine/tes4forever";
+
 /// The origin of a build that sent none (one from before the field, #4939).
 pub const UNKNOWN_ORIGIN: &str = "unknown";
 
