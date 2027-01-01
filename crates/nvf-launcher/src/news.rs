@@ -25,6 +25,11 @@ pub const SITE_HOST: &str = "tes4-forever.com";
 pub const SITE_NEWS: &str = "https://tes4-forever.com/news.json";
 /// This repository's releases: the news when there is no site, and the update check.
 pub const RELEASES: &str = "https://api.github.com/repos/LootJunkieAzza/TES4Forever/releases?per_page=10";
+/// Where this repository's releases keep their files on GitHub: under its first owner, and
+/// under the organisation it moved to on 2026-12-30 (NVForever #9647). GitHub redirects
+/// [`RELEASES`], but the list it leads to names the files under the new owner.
+pub const REPO_DOWNLOADS: [&str; 2] =
+    ["https://github.com/LootJunkieAzza/TES4Forever/releases/download/", "https://github.com/Forever-Engine/TES4Forever/releases/download/"];
 pub const SITE: &str = "https://tes4-forever.com";
 /// The news site's posts, or why there are none ([`HAS_SITE`]); `get` fetches a URL.
 pub fn site_news(get: impl FnOnce(&str) -> Result<String, String>) -> Result<String, String> {
